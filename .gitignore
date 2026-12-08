@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+!.env.example
+.omc/
+.claude/
+
+# 내 실습 폴더와 업데이트 백업은 올리지 않습니다
+내작업/
+.백업/
+
+# 일차 폴더의 실행 결과
+day*/outputs/*
+!day*/outputs/.gitkeep
