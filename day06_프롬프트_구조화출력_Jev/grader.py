@@ -131,7 +131,7 @@ def compare(outputs, answers, field):
 
 
 def check_shape(output):
-    """답의 모양을 검사합니다: 읽었는지, 코드 블록 표시, 빠진 키, 목록 자리에 온 글."""
+    """답의 형식을 검사합니다: 읽었는지, 코드 블록 표시, 빠진 키, 목록 자리에 온 글."""
     raw = output.content if hasattr(output, "content") else output
     data = read_json(output)
     shape = {"읽음": data is not None, "빠진 키": [], "목록 자리에 글": [],
@@ -143,7 +143,7 @@ def check_shape(output):
 
 
 def shape_report(name, outputs):
-    """여러 번 받은 답의 모양을 한 줄씩 보여 주고, 읽지 못한 횟수와 빠진 키 수를 셉니다."""
+    """여러 번 받은 답의 형식을 한 줄씩 보여 주고, 읽지 못한 횟수와 빠진 키 수를 셉니다."""
     unreadable = missing = 0
     print(f"[{name}]")
     for i, output in enumerate(outputs, start=1):
