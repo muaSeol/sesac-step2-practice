@@ -68,12 +68,13 @@ cd 내작업
 git init
 git branch -M main
 git remote add origin https://github.com/사용자이름/sesac-step2-work.git
+git config core.quotepath false
 git add .
 git commit -m "Step2 내작업 시작"
 git push -u origin main
 ```
 
-다음부터는 `내작업` 폴더에서 `git add .`, `git commit -m "..."`, `git push`로 올리고, 과제는 플로우업에 이 저장소 주소를 냅니다. `.env`는 `업데이트.py`가 만든 `내작업/.gitignore`가 막아 올라가지 않습니다.
+다음부터는 `내작업` 폴더에서 `git add .`, `git commit -m "..."`, `git push`로 올리고, 과제는 플로우업에 그 일차 폴더의 주소(예: `https://github.com/사용자이름/sesac-step2-work/tree/main/day06_프롬프트_구조화출력_Jev`)를 냅니다. `git config core.quotepath false`는 `git status`가 한글 폴더 이름을 숫자 대신 글자로 보여 주게 합니다. `.env`는 `업데이트.py`가 만든 `내작업/.gitignore`가 막아 올라가지 않습니다.
 
 ## 꼬였을 때
 
