@@ -1,0 +1,14 @@
+# 이 폴더 전용 파이썬 환경(uv sync 가 만듦)
+.venv/
+
+# 파이썬과 주피터가 저절로 만드는 파일
+__pycache__/
+.ipynb_checkpoints/
+
+# Mac 이 저절로 만드는 파일
+.DS_Store
+
+# API 키를 적는 파일(GitHub 에 올리지 않음)
+.env
+# 노트북 03과 과제가 만드는 대화 기록 파일
+checkpoint.db

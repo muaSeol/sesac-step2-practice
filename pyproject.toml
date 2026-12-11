@@ -5,7 +5,7 @@ description = "숙명여대 SeSAC AI 과정 Step2 실습 저장소"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = [
-    "ipykernel>=6.29",
+    "ipykernel>=7.4",
     "jupyter>=1.1.1",
     "python-dotenv>=1.0",
     # day06: 프롬프트, 구조화 출력, Jev
@@ -14,7 +14,10 @@ dependencies = [
     "pydantic>=2.11",
     # day07: 긴 대화, 컨텍스트 설계(토큰 수 세기)
     "tokenizers>=0.20",
-    # day08: 문서 구조화, 청크 적재와 검색(Supabase pgvector)
+    # day08~10: RAG(PDF, Supabase pgvector)
     "langchain-postgres>=0.0.19",
     "pypdf>=5.0",
+    # day11: LangGraph 그래프와 체크포인터
+    "langgraph>=1.2",
+    "langgraph-checkpoint-sqlite>=3.1",
 ]
