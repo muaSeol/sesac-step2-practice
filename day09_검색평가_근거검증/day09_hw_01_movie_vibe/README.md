@@ -109,7 +109,7 @@ Codex 의 추천이나 계획에 모르는 말, 근거가 없는 선택, 과제 
 
 ### 5단계 베이스라인 6지표
 
-**목표:** 4단계 골든셋에 3단계 RAG 함수로 답하게 하고, RAGAS 6지표(Faithfulness, Answer Relevancy, Answer Correctness, Context Precision, Context Recall, Context Relevancy)를 DeepEval 로 재서 `outputs/` 에 저장합니다. 이 점수가 뒤 단계에서 검색을 고칠 때 견줄 베이스라인입니다. 9단계 설정 비교와 같은 방식으로 견줄 수 있게 같은 6지표를 Jev 로도 재서 저장합니다.
+**목표:** 4단계 골든셋에 3단계 RAG 함수로 답하게 하고, RAGAS 6지표(Faithfulness, Answer Relevancy, Answer Correctness, Context Precision, Context Recall, Context Relevancy)를 DeepEval 로 재서 `outputs/` 에 저장합니다. 이 점수가 뒤 단계에서 검색을 고칠 때 견줄 베이스라인입니다. 9단계 설정 비교와 같은 방식으로 견줄 수 있게 같은 6지표를 Jev 로도 재서 저장합니다. 평가할 때 검색된 문서는 모델에게 넘긴 글 그대로 넘깁니다.
 
 - [ ] Codex 요청(지표): "골든셋으로 RAG 의 RAGAS 6지표를 DeepEval 로 재려고 해. 무엇이 필요한지 공식 문서 근거와 함께 추천해 줘"
 - [ ] 05절에 기술적 의사결정 적기
