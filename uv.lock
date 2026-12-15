@@ -1374,6 +1374,20 @@ wheels = [
 ]
 
 [[package]]
+name = "langchain"
+version = "1.5.3"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "langchain-core" },
+    { name = "langgraph" },
+    { name = "pydantic" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/80/56/ef1446b1dc88115a6153110826fd83d93c2c3d80eeaba626c089308426dc/langchain-1.5.3.tar.gz", hash = "sha256:2d72f59277c82b83a679bf4f3f9929e9e20600cfd7362fd81eea3d644f134077", size = 725656, upload-time = "2026-12-09T02:15:39.981Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/08/9d/61bb12a4232422069128f3406f6c9900c597c7f77f0215a0686750e0a312/langchain-1.5.3-py3-none-any.whl", hash = "sha256:1667761cabba66ec08550bf18bf748c06a06bbe0a99dea4aeb056a784a0495ab", size = 177520, upload-time = "2026-12-09T02:15:38.255Z" },
+]
+
+[[package]]
 name = "langchain-chroma"
 version = "1.2.0"
 source = { registry = "https://pypi.org/simple" }
@@ -3018,6 +3032,7 @@ dependencies = [
     { name = "ipykernel" },
     { name = "jupyter" },
     { name = "kiwipiepy" },
+    { name = "langchain" },
     { name = "langchain-chroma" },
     { name = "langchain-classic" },
     { name = "langchain-community" },
@@ -3048,6 +3063,7 @@ requires-dist = [
     { name = "ipykernel", specifier = ">=7.4" },
     { name = "jupyter", specifier = ">=1.1.1" },
     { name = "kiwipiepy", specifier = ">=0.26.0" },
+    { name = "langchain", specifier = ">=1.5,<1.6" },
     { name = "langchain-chroma", specifier = ">=1.1" },
     { name = "langchain-classic", specifier = ">=1.0" },
     { name = "langchain-community", specifier = ">=0.4" },
