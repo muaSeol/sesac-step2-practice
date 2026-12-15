@@ -17,7 +17,7 @@ for folder in (HERE.parents[2], HERE.parents[1], HERE.parent, HERE):  # 저장�
             if value:  # 빈 값은 건너뛰어, 같은 키는 가까운 폴더의 값이 남습니다
                 os.environ[key] = value
 
-SYSTEM_PROMPT = "너는 취업 준비생을 돕는 도우미다. 한국어로 두세 문장으로 답한다."
+SYSTEM_PROMPT = "너는 취업 준비생의 일정과 공부를 돕는 도우미다. 한국어로 두세 문장으로 답한다."
 
 
 @st.cache_resource  # 앱이 켜져 있는 동안 한 번만 실행해 모델을 다시 만들지 않습니다
@@ -30,27 +30,27 @@ def load_llm():
 def make_reply(messages):
     """지난 대화와 마지막 질문을 받아 답 글을 돌려줍니다."""
     # TODO 6단계: 아래 두 줄 대신 4단계 에이전트를 부릅니다. 앞 대화는 에이전트가 돌려준 메시지 목록을 대화 기록으로 두었다가 다음 질문과 함께 넘겨 잇습니다
-    # 사용한 도구를 답 말풍선에 보이려면 답 말풍선을 그리는 곳과 대화 기록 저장도 함께 고칩니다
+    # 답에 나온 영상을 st.video 로 띄우고 사용한 도구를 보이려면 답 말풍선을 그리는 곳과 대화 기록 저장도 함께 고칩니다
     history = [("system", SYSTEM_PROMPT)] + [(m["role"], m["content"]) for m in messages]  # 시스템 지시 뒤에 지난 대화를 잇습니다
     return load_llm().invoke(history).content  # Solar 의 답 글
 
 
-st.set_page_config(page_title="내 취업 준비 도우미",  # 브라우저 탭에 보이는 제목
-                   page_icon=":material/work:")     # 브라우저 탭에 보이는 아이콘
-st.title("내 취업 준비 도우미")  # 화면 맨 위 제목
-st.caption("지금은 Solar 가 도구 없이 답합니다. 6단계에서 에이전트를 연결하면 내 공고, 위키백과, 공시를 찾아 답합니다.")
+st.set_page_config(page_title="내 일정과 공부 도우미",  # 브라우저 탭에 보이는 제목
+                   page_icon=":material/event:")      # 브라우저 탭에 보이는 아이콘
+st.title("내 일정과 공부 도우미")  # 화면 맨 위 제목
+st.caption("지금은 Solar 가 도구 없이 답합니다. 6단계에서 에이전트를 연결하면 공휴일, 할 일, 유튜브 영상을 찾아 답합니다.")
 
 if "messages" not in st.session_state:  # 처음 열 때만 빈 대화 기록을 만듭니다
     st.session_state.messages = []  # 대화 기록. role 은 user 또는 assistant 입니다
 
 with st.chat_message("assistant"):  # 말풍선을 쓰는 쪽. assistant 는 답, user 는 질문입니다
-    st.markdown("공고 마감일, 직무 용어, 기업 공시를 물으면 답합니다.")
+    st.markdown("공휴일, 할 일, 공부할 영상을 물으면 답합니다.")
 
 for message in st.session_state.messages:  # 화면이 다시 그려질 때 지난 대화를 다시 보입니다
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-question = st.chat_input("예: 2번 공고 마감까지 며칠 남았어?")  # 입력 칸에 흐리게 보이는 안내 글
+question = st.chat_input("예: 이번 달 공휴일에 볼 면접 준비 영상 하나 찾아 줘")  # 입력 칸에 흐리게 보이는 안내 글
 if question:
     st.session_state.messages.append({"role": "user", "content": question})  # 질문을 대화 기록에 더합니다
     with st.chat_message("user"):
