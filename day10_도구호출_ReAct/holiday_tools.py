@@ -78,4 +78,15 @@ def find_holidays(year: int, month: int) -> str:
     return "\n".join(lines)
 
 
-find_holidays.handle_validation_error = "월은 1 이상 12 이하 정수입니다."  # 범위 밖 값이면 예외 대신 이 문장이 돌아갑니다
+def _holiday_error(error):
+    """인자 검사에 걸린 인자 이름을 보고 안내 문장을 고릅니다(연도와 월에 다른 문장)."""
+    wrong = [item["loc"][0] for item in error.errors()]  # 검사에 걸린 인자 이름들
+    messages = []
+    if "year" in wrong:
+        messages.append("연도는 2027 같은 정수입니다.")
+    if "month" in wrong:
+        messages.append("월은 1 이상 12 이하 정수입니다.")
+    return " ".join(messages)
+
+
+find_holidays.handle_validation_error = _holiday_error  # 인자 검사에 걸리면 예외 대신 이 함수가 돌려준 문장이 돌아갑니다
