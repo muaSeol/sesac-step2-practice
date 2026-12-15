@@ -12,12 +12,11 @@
 
 | 구분 | 파일 또는 폴더 | 하는 일 |
 |---|---|---|
-| 함께 따라 하기 실습 | `day10_01_tool_calling.ipynb` | 날짜 도구를 모델에 붙여 도구 요청을 읽고, `@tool` 로 도구를 만들어 스키마와 실패 안내 문장을 봅니다. 위키백과 검색 도구와 반복문 ReAct 를 만들고, 공시 조회, D-day 도구를 `career_tools.py` 로 저장합니다(먼저 엽니다) |
+| 함께 따라 하기 실습 | `day10_01_tool_calling.ipynb` | 날짜 도구를 모델에 붙여 도구 요청을 읽고, `@tool` 로 도구를 만들어 스키마와 실패 안내 문장을 봅니다. 위키백과 검색 도구, 공시 조회와 D-day 도구, 반복문 ReAct 를 만듭니다(먼저 엽니다) |
 | 함께 따라 하기 실습 | `day10_02_create_agent.ipynb` | `create_agent` 로 에이전트를 만들어 결과 메시지와 단계를 읽고, 장애를 일부러 넣어 본 뒤 취업 준비 에이전트와 이어서 대화합니다 |
 | 과제형 실습 | `day10_hw_01_agent_vibe/` | 과제 01 바이브코딩: 내 공고 D-day, 위키백과 직무 용어 검색, 공시 조회 도구를 Codex 와 함께 만들어 `create_agent` 로 묶고 대화 화면에 연결합니다. 안내는 폴더의 `README.md` |
 | 과제형 실습 | `day10_hw_02_order_agent.ipynb` | 과제 02 코드 과제: 쇼핑몰 가상 주문 3건으로 주문 조회 에이전트를 만듭니다. 단계마다 코드를 채우고 채점 셀로 확인합니다 |
-| 내가 만드는 파일 | `career_tools.py`, `posting_tools.py` | 노트북 01 이 저장하는 내 도구 파일입니다. `career_tools.py` 는 노트북 02 가 가져와 씁니다 |
-| 노트북이 쓰는 도구 | `holiday_tools.py`, `wiki_tools.py`, `doc_search.py`, `career_data.py`, `agent_check.py`, `db_tools.py`, `rag_tools.py` | 날짜와 공휴일 도구, 위키백과 검색 도구, 8일차 청크를 찾는 문서 검색 도구, 공시와 공고 읽기, 도구 호출 순서 표, `.env` 읽기와 DB 연결입니다. 고치지 않습니다 |
+| 노트북이 쓰는 도구 | `holiday_tools.py`, `wiki_tools.py`, `career_tools.py`, `doc_search.py`, `agent_check.py`, `db_tools.py`, `rag_tools.py` | 날짜와 공휴일 도구, 위키백과 검색 도구, 공시 조회와 D-day 도구(노트북 01 응용 1 과 같은 도구), 8일차 청크를 찾는 문서 검색 도구, 도구 호출 순서 표, `.env` 읽기와 DB 연결입니다. 고치지 않습니다 |
 | 읽기만 | `data/my_postings.json`, `data/sample_disclosures.json`, `images/` | 수업용 예시 공고 3건, 강사 예시 공시, 노트북 그림입니다 |
 
 ## 제출할 내용
