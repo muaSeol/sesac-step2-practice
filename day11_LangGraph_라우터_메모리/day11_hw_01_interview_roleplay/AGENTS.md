@@ -20,6 +20,7 @@
 
 ## 구현 프레임워크
 - 그래프는 LangGraph 의 `StateGraph` 로 노드와 엣지를 직접 잇습니다.
+- State 는 `TypedDict` 로 직접 정의하고, 대화 메시지(`messages`)는 `Annotated[list, add_messages]` 로 둡니다.
 - 분류 노드는 Jev(`langchain_typesafe` 의 `TypeSafeClassifier`, 모델 `jev`, 주소 `https://api.timelyrouter.ai`)의 `Choice` 로 유형을 고릅니다. 다음에 갈 노드는 라우팅 함수와 조건 분기가 정합니다.
 - 면접관 고르기, 채점, 결과 리포트는 Solar 의 Pydantic 스키마 구조화 출력으로 받습니다.
 - 회사, 직무, 면접관, 라운드, 점수는 `messages` 와 따로 State 의 필드로 둡니다.

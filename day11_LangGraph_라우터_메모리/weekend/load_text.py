@@ -1,6 +1,6 @@
 """주말 과제 도구: 텍스트 파일을 문단 청크로 나눠 Supabase 에 적재합니다.
 
-내 미니 앱 저장소의 루트에 db_tools.py, rag_tools.py, answer_tools.py, grounded_tools.py, evidence_tools.py 와 함께 둡니다. 이 파일은 고치지 않습니다.
+내 미니 앱 저장소의 루트에 둡니다. db_tools.py, rag_tools.py, answer_tools.py, grounded_tools.py, evidence_tools.py 는 같은 저장소의 utils/ 폴더에 둡니다. 이 파일은 고치지 않습니다.
 
 - 빈 줄로 나뉜 문단 하나가 청크 하나입니다. 문단 번호(1부터)가 page 와 id 에 들어가므로 화면에는 "문단 N"으로 보입니다.
 - doc_type 의 기본값은 "사업보고서"입니다. 9일차 answer_with_evidence 가 이 종류의 청크만 찾기 때문입니다.
@@ -13,8 +13,8 @@ from pathlib import Path
 
 from langchain_core.documents import Document
 
-from db_tools import load_chunks
-from rag_tools import get_store
+from utils.db_tools import load_chunks
+from utils.rag_tools import get_store
 
 
 def split_paragraphs(text):

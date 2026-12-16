@@ -1,7 +1,7 @@
 # 9일차에 완성한 함수입니다. 고치지 않습니다
-from answer_tools import answer_with_chunks
-from grounded_tools import DEFAULT_THRESHOLD, UNKNOWN, judge_grounded
-from rag_tools import search_chunks
+from utils.answer_tools import answer_with_chunks
+from utils.grounded_tools import DEFAULT_THRESHOLD, UNKNOWN, judge_grounded
+from utils.rag_tools import search_chunks
 
 
 def answer_with_evidence(question, threshold=DEFAULT_THRESHOLD, company=None):

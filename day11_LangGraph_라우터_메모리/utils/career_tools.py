@@ -1,7 +1,7 @@
 """10일차 도구를 11일차에 맞춘 완성본입니다. get_dday 는 마감일 대신 공고 번호를 받습니다."""
 
 from langchain_core.tools import tool
-from career_data import dday_text, find_posting, list_disclosures
+from utils.career_data import dday_text, find_posting, list_disclosures
 
 
 @tool

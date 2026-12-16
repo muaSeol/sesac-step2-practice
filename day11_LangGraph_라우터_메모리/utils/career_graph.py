@@ -16,11 +16,11 @@ from langchain.agents.middleware import ModelCallLimitMiddleware
 from langchain_core.messages import AIMessage, SystemMessage
 from langgraph.graph import END, START, StateGraph
 
-from career_tools import find_disclosures, get_dday
-from doc_search import search_documents
-from grounded_tools import UNKNOWN
-from question_router import route_by_type
-from router_graph import State, classify_question, llm
+from utils.career_tools import find_disclosures, get_dday
+from utils.doc_search import search_documents
+from utils.grounded_tools import UNKNOWN
+from utils.question_router import route_by_type
+from utils.router_graph import State, classify_question, llm
 
 RESEARCH_TOOLS = [search_documents, find_disclosures]
 POSTING_TOOLS = [get_dday]
@@ -123,7 +123,7 @@ def build_graph(checkpointer=None):
     builder.add_node("practice_interview", practice_interview)
     builder.add_node("write_response", write_response)
     builder.add_edge(START, "classify_question")
-    builder.add_conditional_edges("classify_question", route_by_type, {"research_company": "research_company", "ask_posting": "ask_posting", "practice_interview": "practice_interview", END: END})
+    builder.add_conditional_edges("classify_question", route_by_type, {"research_company": "research_company", "ask_posting": "ask_posting", "practice_interview": "practice_interview"})
     builder.add_edge("research_company", "write_response")
     builder.add_edge("ask_posting", "write_response")
     builder.add_edge("practice_interview", END)

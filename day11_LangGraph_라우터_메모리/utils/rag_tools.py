@@ -7,7 +7,7 @@ from dotenv import load_dotenv
 from langchain_postgres import PGVectorStore
 from langchain_upstage import UpstageEmbeddings
 
-from db_tools import TABLE, connect_db, table_exists
+from utils.db_tools import TABLE, connect_db, table_exists
 
 engine = None  # 처음 get_store를 호출할 때 만듭니다
 embeddings = None

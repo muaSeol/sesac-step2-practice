@@ -8,14 +8,16 @@
 """
 
 import os
+from typing import Annotated, TypedDict
 
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, SystemMessage
 from langchain_typesafe import Choice, TypeSafeClassifier
 from langchain_upstage import ChatUpstage
-from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
 
-from env_tools import load_env
+from utils.env_tools import load_env
 
 RECURSION_LIMIT = 14  # 그래프 한 번 실행의 단계 상한입니다(분류, 갈래, Response 노드에 넉넉한 값)
 CLASSIFY_PROMPT = "취업 준비 도우미에게 한 이번 말의 질문 유형은 무엇인가? 기업 조사, 공고 문의, 면접 연습 가운데 하나로 고릅니다. 질문이 앞 대화에 이어지는 말(면접관 질문에 대한 대답, \"그럼 2번은?\" 같은 말)이면 앞 질문의 유형을 고르고, 새 요청이면 그 요청의 유형을 고릅니다."
@@ -28,10 +30,12 @@ llm = ChatUpstage(model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", 
 jev = TypeSafeClassifier(model="jev", api_key=os.getenv("TIMELY_API_KEY"), base_url="https://api.timelyrouter.ai")  # 분류 노드가 쓰는 Jev(6일차)
 
 
-class State(MessagesState):
-    """질문 유형 키(question_type)를 더한 상태입니다."""
+# [State] 대화 메시지와 질문 유형
+class State(TypedDict):
+    """커리어 메이트 그래프의 State 입니다. 대화 메시지와 분류 노드가 고른 질문 유형을 담습니다."""
 
-    question_type: str | None
+    messages: Annotated[list, add_messages]  # 노드가 돌려준 메시지를 앞 메시지 뒤에 붙입니다(쌓임)
+    question_type: str | None  # 분류 노드가 고른 질문 유형(기업 조사, 공고 문의, 면접 연습)
 
 
 QUESTION_TYPE = {"question_type": Choice(instructions=CLASSIFY_PROMPT,  # Jev 에 보낼 선택지 질문(6일차 Choice)

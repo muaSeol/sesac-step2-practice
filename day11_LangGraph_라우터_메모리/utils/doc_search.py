@@ -12,7 +12,7 @@ import re
 from langchain_core.tools import tool
 from pydantic import BaseModel, Field
 
-from rag_tools import search_chunks
+from utils.rag_tools import search_chunks
 
 
 class SearchInput(BaseModel):

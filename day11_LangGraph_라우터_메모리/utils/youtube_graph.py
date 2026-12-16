@@ -4,12 +4,15 @@
 순서를 정해 둔 그래프입니다: 검색 노드 -> (영상이 없으면 검색어를 줄여 다시 검색) -> 상세 조회 노드 -> 분석 노드(구조화 출력).
 """
 
+from typing import Annotated, TypedDict
+
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.graph import END, START, StateGraph
+from langgraph.graph.message import add_messages
 from pydantic import BaseModel, Field
 
-from router_graph import llm
-from youtube_tools import get_video_details, search_videos
+from utils.router_graph import llm
+from utils.youtube_tools import get_video_details, search_videos
 
 MAX_TRIES = 2  # 검색은 2번까지(하루 할당량을 아낍니다)
 ANALYZE_PROMPT = """[역할]
@@ -47,9 +50,11 @@ class VideoReport(BaseModel):
     reason: str = Field(description="그 영상을 추천하는 까닭 한두 문장")
 
 
-class VideoState(MessagesState):
-    """검색어, 검색 결과, 상세 정보, 분석 보고서, 검색 횟수 키를 더한 상태입니다."""
+# [State] 대화 메시지, 검색어, 검색 결과, 상세 정보, 분석 보고서, 검색 횟수
+class VideoState(TypedDict):
+    """유튜브 영상 분석 그래프의 State 입니다."""
 
+    messages: Annotated[list, add_messages]  # 노드가 돌려준 메시지를 앞 메시지 뒤에 붙입니다(쌓임)
     query: str
     found: str
     details: str
