@@ -1,30 +1,31 @@
 """노트북이 가져와 씁니다. 이 파일은 고치지 않습니다.
 
-11일차 제공 도구: 그래프를 실행해 지난 노드를 보여 주는 ask_graph, 질문 유형을 고르는 분류 노드, 강사 시연이 쓰는 도구 에이전트 build_tool_graph 입니다.
+11일차 제공 도구: 그래프를 실행해 지난 노드를 보여 주는 ask_graph, Jev 로 질문 유형을 고르는 분류 노드, 강사 시연이 쓰는 도구 에이전트 build_tool_graph 입니다.
 
 - 노트북과 과제가 같은 본문으로 쓰는 함수를 한곳에 모았습니다.
 - RECURSION_LIMIT 는 그래프 한 번 실행의 단계 상한입니다. LangGraph 의 기본값(10007)은 너무 커서 직접 넘깁니다.
-- 모듈을 가져올 때 저장소 맨 위 .env 의 UPSTAGE_API_KEY 로 llm 을 만들므로 키가 필요합니다.
+- 모듈을 가져올 때 저장소 맨 위 .env 의 UPSTAGE_API_KEY 로 llm 을, TIMELY_API_KEY 로 jev 를 만들므로 두 키가 필요합니다.
 """
 
-from typing import Literal
+import os
 
 from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage, SystemMessage
+from langchain_typesafe import Choice, TypeSafeClassifier
 from langchain_upstage import ChatUpstage
 from langgraph.graph import END, START, MessagesState, StateGraph
-from pydantic import BaseModel, Field
 
 from env_tools import load_env
 
 RECURSION_LIMIT = 14  # 그래프 한 번 실행의 단계 상한입니다(분류, 갈래, Response 노드에 넉넉한 값)
-CLASSIFY_PROMPT = "당신은 취업 준비 도우미의 질문 분류기입니다. 질문 하나를 읽고 질문 유형을 기업 조사, 공고 문의, 면접 연습 가운데 하나로 고릅니다. 질문이 앞 대화에 이어지는 말(면접관 질문에 대한 대답, \"그럼 2번은?\" 같은 말)이면 앞 질문의 유형을 고르고, 새 요청이면 그 요청의 유형을 고릅니다."
+CLASSIFY_PROMPT = "취업 준비 도우미에게 한 이번 말의 질문 유형은 무엇인가? 기업 조사, 공고 문의, 면접 연습 가운데 하나로 고릅니다. 질문이 앞 대화에 이어지는 말(면접관 질문에 대한 대답, \"그럼 2번은?\" 같은 말)이면 앞 질문의 유형을 고르고, 새 요청이면 그 요청의 유형을 고릅니다."
 TOOL_PROMPT = """역할: 취업 준비를 돕는 도우미입니다. 기업 공시, 공고 마감일, 사업보고서 내용을 묻는 질문에 답합니다.
 도구 사용: 공시는 find_disclosures, 마감일은 get_dday, 사업보고서 내용은 search_documents 로 찾습니다. 도구가 필요 없는 말에는 도구를 쓰지 않고 바로 답합니다.
 근거: 도구가 돌려준 내용에만 근거해 답하고, 문서 검색에서 가져온 내용은 쪽 번호를 함께 밝힙니다."""
 
 load_env()  # 저장소 맨 위 .env 의 키를 읽습니다
 llm = ChatUpstage(model="solar-mini-4-5", base_url="https://api.upstage.ai/v1", temperature=0)
+jev = TypeSafeClassifier(model="jev", api_key=os.getenv("TIMELY_API_KEY"), base_url="https://api.timelyrouter.ai")  # 분류 노드가 쓰는 Jev(6일차)
 
 
 class State(MessagesState):
@@ -33,21 +34,17 @@ class State(MessagesState):
     question_type: str | None
 
 
-class QuestionType(BaseModel):
-    """분류 노드가 고르는 질문 유형입니다."""
-
-    question_type: Literal["기업 조사", "공고 문의", "면접 연습"] = Field(description="질문 유형")
+QUESTION_TYPE = {"question_type": Choice(instructions=CLASSIFY_PROMPT,  # Jev 에 보낼 선택지 질문(6일차 Choice)
+                                         criteria={"기업 조사": "기업의 공시나 사업보고서 내용을 묻는 질문",
+                                                   "공고 문의": "공고의 마감일이나 D-day 를 묻는 질문",
+                                                   "면접 연습": "면접을 시작해 달라는 말이나 면접관 질문에 대한 대답"})}
 
 
 def classify_question(state):
-    """앞 질문의 유형과 마지막 질문을 보고 질문 유형을 골라 상태의 question_type에 넣습니다."""
-    system = f"{CLASSIFY_PROMPT}\n앞 질문의 유형: {state.get('question_type')}"  # 첫 질문이면 None 입니다
-    messages = [SystemMessage(system), state["messages"][-1]]  # 분류 프롬프트와 마지막 질문만 보냅니다
-    result = llm.with_structured_output(QuestionType, include_raw=True).invoke(messages)
-    parsed = result["parsed"]  # 검증에 실패하면 None 입니다
-    if parsed is None:
-        return {"question_type": None}  # 분류 실패입니다
-    return {"question_type": parsed.question_type}
+    """앞 질문의 유형과 마지막 질문을 Jev 에 보내 질문 유형을 골라 상태의 question_type 에 넣습니다."""
+    text = f"앞 질문의 유형: {state.get('question_type')}\n이번 말: {state['messages'][-1].content}"  # 첫 질문이면 앞 유형은 None 입니다
+    result = jev.invoke({"state": text, "questions": QUESTION_TYPE})  # 선택지 가운데 하나와 선택지마다의 확률이 옵니다
+    return {"question_type": result.choices["question_type"].choice}
 
 
 def ask_graph(graph, text, thread_id="gildong-1"):

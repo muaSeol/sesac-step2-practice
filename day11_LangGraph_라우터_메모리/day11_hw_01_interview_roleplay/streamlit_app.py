@@ -48,8 +48,9 @@ st.set_page_config(page_title="면접 롤플레잉",      # 브라우저 탭에 
 st.title("면접 롤플레잉")  # 화면 맨 위 제목
 st.caption("지금은 Solar 가 그래프 없이 답합니다. 라운드와 점수를 세지 않고, 브라우저를 새로 고치면 대화가 사라집니다.")
 
-if not os.getenv("UPSTAGE_API_KEY"):  # 값을 화면에 보이지 않고 있는지만 확인합니다
-    st.warning("저장소 맨 위 .env 에 UPSTAGE_API_KEY 를 적고 앱을 다시 켭니다.")
+missing = [name for name in ("UPSTAGE_API_KEY", "TIMELY_API_KEY") if not os.getenv(name)]  # 값을 화면에 보이지 않고 있는지만 확인합니다
+if missing:  # TIMELY_API_KEY 는 Jev 분류 노드를 연결하면 씁니다
+    st.warning(f"저장소 맨 위 .env 에 {', '.join(missing)} 를 적고 앱을 다시 켭니다.")
     st.stop()
 
 # TODO 5단계: 사이드바(st.sidebar)에 회사와 직무 입력, 새 세션을 여는 "새 세션" 버튼, 세션 목록을 둡니다. 세션 목록은 checkpoint.db 의 세션 목록 테이블(thread_id, 회사, 직무, 면접관, 만든 때)에서 읽고, 라운드는 각 세션의 저장된 상태에서 읽어 "회사 · 직무 · 면접관 · 라운드 n/5 · 만든 때" 로 보입니다

@@ -6,18 +6,18 @@
 2. 질문으로 문서를 찾는 검색 노드, 안에 `create_agent` 를 둔 노드, 순서를 정해 둔 유튜브 영상 분석 그래프를 만들며 노드마다 맡을 일을 나눕니다.
 3. 체크포인터(SQLite, Supabase)에 대화를 저장하고 thread_id 로 구분해 앞 대화에 이어 묻습니다.
 
-실습은 `내작업/`에 복사된 이 폴더에서 합니다. 실습 순서와 과제 안내는 강의 사이트의 "11일차 함께 따라 하기 실습", "11일차 과제형 실습" 문서에 있습니다. API 키와 DB 접속 주소(Connection string)는 저장소 맨 위 `.env` 하나에만 둡니다. 노트북과 과제는 실행한 폴더에서 위로 올라가 그 `.env` 를 읽습니다.
+실습은 `내작업/`에 복사된 이 폴더에서 합니다. 실습 순서와 과제 안내는 강의 사이트의 "11일차 함께 따라 하기 실습", "11일차 과제형 실습" 문서에 있습니다. API 키와 DB 접속 주소(Connection string)는 저장소 맨 위 `.env` 하나에만 둡니다. 노트북과 과제는 실행한 폴더에서 위로 올라가 그 `.env` 를 읽습니다. 오늘은 `UPSTAGE_API_KEY`, 분류 노드의 Jev 를 부르는 `TIMELY_API_KEY`, `SUPABASE_DB_URL`, `YOUTUBE_API_KEY` 를 씁니다.
 
 ## 파일 안내
 
 | 구분 | 파일 또는 폴더 | 하는 일 |
 |---|---|---|
-| 함께 따라 하기 실습 | `day11_01_graph_router.ipynb` | 모델 노드 하나로 첫 그래프를 만들고, 낱말 조건 분기, 모델이 유형을 고르는 Router, 유형별 답 노드와 Response 노드, 문서를 찾는 검색 노드를 익힙니다. 갈래 노드 안의 에이전트와 유튜브 영상 분석 그래프를 만든 뒤 커리어 메이트 그래프를 완성합니다(먼저 엽니다) |
+| 함께 따라 하기 실습 | `day11_01_graph_router.ipynb` | 모델 노드 하나로 첫 그래프를 만들고, 낱말 조건 분기, Jev(6일차 분류 모델)가 유형을 고르는 Router, 유형별 답 노드와 Response 노드, 문서를 찾는 검색 노드를 익힙니다. 갈래 노드 안의 에이전트와 유튜브 영상 분석 그래프를 만든 뒤 커리어 메이트 그래프를 완성합니다(먼저 엽니다) |
 | 함께 따라 하기 실습 | `day11_02_memory.ipynb` | `SqliteSaver` 체크포인터와 thread_id 로 대화를 저장하고 저장된 상태와 이력을 읽습니다. 유튜브 분석 결과에 이어 묻고, Supabase 에 저장하는 체크포인터(`PostgresSaver`)로 할 일 에이전트와 이어서 대화한 뒤 커리어 메이트와 여러 턴 대화합니다 |
 | 부록(선택) | `day11_appendix_user_threads.ipynb` | 사용자마다 대화 목록을 테이블에 두고, 목록에서 고른 thread_id 로 앞 대화를 불러와 이어 갑니다 |
 | 과제형 실습 | `day11_hw_01_interview_roleplay/` | 과제 01 바이브코딩: 사용자의 말을 유형(면접관 고르기, 답변, 결과 보기 등)으로 나누는 Router, 답변마다 점수를 매기는 채점 노드, 5라운드 뒤 결과 리포트를 Codex 와 함께 만들어 Streamlit 화면에 연결하는 면접 롤플레잉입니다. 세션마다 회사, 직무와 면접관 셋(기술, 인성, 압박) 가운데 하나를 골라 5라운드를 진행하고, 체크포인터에 저장한 세션을 목록에서 골라 이어 합니다. 안내는 폴더의 `README.md` |
 | 과제형 실습 | `day11_hw_02_career_router.ipynb` | 과제 02 코드 과제: 일정, 용어, 면접 연습 세 유형으로 나누는 취업 준비 도우미 Router 를 단계마다 채우고 채점 셀로 확인합니다 |
-| 노트북이 쓰는 도구 | `env_tools.py`, `router_graph.py`, `career_graph.py`, `question_router.py`, `career_tools.py`, `career_data.py`, `doc_search.py`, `db_tools.py`, `rag_tools.py`, `grounded_tools.py` | 저장소 맨 위 `.env` 읽기, 그래프 실행과 분류 노드, 커리어 메이트 완성 그래프, 커리어 메이트의 라우팅 함수(노트북 01 함께 따라 하기와 같은 본문), 공시 조회와 D-day 도구, 문서 검색 도구, DB 연결과 검색, 확인 불가 글입니다. 고치지 않습니다 |
+| 노트북이 쓰는 도구 | `env_tools.py`, `router_graph.py`, `career_graph.py`, `question_router.py`, `career_tools.py`, `career_data.py`, `doc_search.py`, `db_tools.py`, `rag_tools.py`, `grounded_tools.py` | 저장소 맨 위 `.env` 읽기, 그래프 실행과 Jev 분류 노드, 커리어 메이트 완성 그래프, 커리어 메이트의 라우팅 함수(노트북 01 함께 따라 하기와 같은 본문), 공시 조회와 D-day 도구, 문서 검색 도구, DB 연결과 검색, 확인 불가 글입니다. 고치지 않습니다 |
 | 노트북이 쓰는 도구 | `holiday_tools.py`, `wiki_tools.py`, `youtube_tools.py`, `youtube_graph.py`, `todo_tools.py` | 날짜와 공휴일 도구, 위키백과 검색 도구(10일차와 같은 도구), 유튜브 영상 검색과 상세 조회 도구, 유튜브 영상 분석 그래프(노트북 01 응용 2 와 같은 본문), 할 일 등록, 조회, 수정, 삭제 도구입니다. 고치지 않습니다 |
 | 읽기만 | `data/my_postings.json`, `data/my_disclosures.json`, `images/` | 수업용 가상 공고 3건, 카카오 공시, 노트북 그림입니다 |
 | 노트북이 만드는 파일 | `checkpoint.db`, `todos.db` | 체크포인터가 저장한 대화와 할 일 에이전트가 등록한 할 일입니다. `.gitignore` 에 있어 GitHub 에 올라가지 않습니다 |

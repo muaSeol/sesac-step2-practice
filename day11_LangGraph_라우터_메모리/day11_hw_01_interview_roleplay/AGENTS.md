@@ -20,8 +20,8 @@
 
 ## 구현 프레임워크
 - 그래프는 LangGraph 의 `StateGraph` 로 노드와 엣지를 직접 잇습니다.
-- 분류 노드는 구조화 출력으로 유형을 고르고, 유형은 `Literal` 로 정합니다. 다음에 갈 노드는 라우팅 함수와 조건 분기가 정합니다.
-- 채점과 결과 리포트도 Pydantic 스키마의 구조화 출력으로 받습니다.
+- 분류 노드는 Jev(`langchain_typesafe` 의 `TypeSafeClassifier`, 모델 `jev`, 주소 `https://api.timelyrouter.ai`)의 `Choice` 로 유형을 고릅니다. 다음에 갈 노드는 라우팅 함수와 조건 분기가 정합니다.
+- 면접관 고르기, 채점, 결과 리포트는 Solar 의 Pydantic 스키마 구조화 출력으로 받습니다.
 - 회사, 직무, 면접관, 라운드, 점수는 `messages` 와 따로 State 의 필드로 둡니다.
 - 면접 세션 하나에는 thread_id 하나를 쓰고, 회사와 직무, 면접관을 하나씩 정합니다. 질문, 채점, 결과 리포트는 그 세션의 회사와 직무를 기준으로 합니다.
 - 이 과제에는 도구가 없습니다. 노드마다 모델을 직접 부릅니다.
@@ -34,7 +34,7 @@
 ## 이 과제의 규칙
 - 앞 단계의 함수와 출력 파일을 이어 씁니다.
 - 11일차 폴더의 수업 파일을 가져오지 않습니다.
-- 키는 `.env` 의 `UPSTAGE_API_KEY` 하나입니다. `streamlit_app.py` 의 `load_env` 처럼 파일 위치에서 위로 올라가 저장소 맨 위 `.env` 를 읽습니다.
+- 키는 `.env` 의 `UPSTAGE_API_KEY`(Solar)와 `TIMELY_API_KEY`(Jev)입니다. `streamlit_app.py` 의 `load_env` 처럼 파일 위치에서 위로 올라가 저장소 맨 위 `.env` 를 읽습니다.
 - 파일 경로는 실행 위치가 아니라 파일이 있는 위치를 기준으로 정합니다.
 - 그래프 구조 그림은 `outputs/` 에 저장합니다.
 - 대화 화면은 `streamlit_app.py` 에서 그래프를 부르기만 합니다.
