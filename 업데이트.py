@@ -16,7 +16,7 @@
    .백업/날짜_시각/ 에 그대로 보관합니다.
 2. uv sync 로 파이썬 환경을 새 자료에 맞춥니다.
 3. 내작업/ 폴더를 만들고, 아직 내작업/ 에 없는 일차 폴더를 복사합니다.
-   저장소 맨 위에 .env 가 있으면 새로 복사한 일차 폴더에도 넣습니다.
+   .env 는 복사하지 않습니다. 노트북과 앱은 위로 올라가 저장소 맨 위 .env 를 읽습니다.
 
 내작업/ 폴더 안의 파일은 바꾸거나 지우지 않습니다.
 (위의 script 블록 덕분에 pyproject.toml 이 꼬여 있어도 uv run 으로 이 파일을 실행할 수 있습니다.)
@@ -147,22 +147,19 @@ def copy_days():
     ignore = WORK / ".gitignore"
     if not ignore.exists():  # 내작업/ 을 내 저장소로 올릴 때 키 파일이 올라가지 않게 합니다
         ignore.write_text(WORK_IGNORE, encoding="utf-8")
-    root_env = Path(".env")
     copied = []
     for day in sorted(p for p in Path(".").iterdir() if p.is_dir() and DAY_FOLDER.match(p.name)):
         target = WORK / day.name
         if target.exists():
             continue  # 이미 있는 일차 폴더는 건드리지 않습니다
         shutil.copytree(day, target, ignore=shutil.ignore_patterns(".ipynb_checkpoints", "__pycache__", ".env"))
-        if root_env.is_file():
-            shutil.copy2(root_env, target / ".env")  # 저장소 맨 위 .env 의 키를 함께 넣습니다
         copied.append(day.name)
     for name in copied:
         print(f"   - 내작업/{name}")
     if not copied:
         print("   새로 복사할 일차 폴더가 없습니다")
-    if copied and not root_env.is_file():
-        print("   저장소 맨 위에 .env 가 없어 키를 넣지 못했습니다. README 시작하기 ②를 봅니다")
+    if not Path(".env").is_file():
+        print("   저장소 맨 위에 .env 가 없습니다. README 시작하기 ②를 따라 키를 적습니다")
 
 
 def main():

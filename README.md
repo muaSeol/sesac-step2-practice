@@ -11,6 +11,7 @@
 | 8일차 | `day08_RAG_문서구조화_벡터검색` | Document Parse로 문서 구조화, 요소 단위 청크, 임베딩, Supabase pgvector 적재와 검색, 검색 결과로 쪽 번호가 붙은 답 만들기 |
 | 9일차 | `day09_검색평가_근거검증` | 골든셋 구축(DeepEval Synthesizer), RAGAS 지표 6개를 DeepEval 로 재기, 근거 답변 프롬프트와 확인 불가, 하이브리드 검색, 크로스 인코더 리랭킹, Jev 로 검색 설정 비교 |
 | 10일차 | `day10_도구호출_ReAct` | Tool calling 과 `@tool` 도구, 키 없이 쓰는 위키백과 검색 도구, LangChain `create_agent` 에이전트, 장애 주입과 모델 호출 한도, 대화 기록을 넘겨 이어서 대화하기 |
+| 11일차 | `day11_LangGraph_라우터_메모리` | LangGraph 의 State, Node, Edge, 조건 분기와 Router, 근거를 확인하는 Response 노드, 검색 노드와 갈래 노드 안의 `create_agent`, 유튜브 영상 분석 그래프, 체크포인터(SQLite, Supabase)와 thread_id 로 이어서 대화하기 |
 
 ## 꼭 지킬 것
 
@@ -40,7 +41,7 @@ cp ../sesac-miniapp/.env .env
 | `UPSTAGE_API_KEY` | Solar | 미니 앱 저장소의 `.env` |
 | `TIMELY_API_KEY` | Jev, 6일차 부록의 GPT와 Gemini | https://timelyrouter.ai/ 에서 발급 |
 
-③ 업데이트 도우미를 실행합니다. `내작업/` 폴더를 만들고 일차 폴더와 `.env`를 복사합니다.
+③ 업데이트 도우미를 실행합니다. `내작업/` 폴더를 만들고 일차 폴더를 복사합니다. `.env`는 복사하지 않습니다. 노트북과 앱은 위로 올라가 저장소 맨 위 `.env`를 읽으므로 키는 맨 위 `.env` 하나에만 적습니다.
 
 ```bash
 uv run 업데이트.py
