@@ -22,8 +22,8 @@
 ## 구현 프레임워크
 - 그래프는 LangGraph 의 `StateGraph` 로 노드와 엣지를 직접 잇습니다.
 - State 는 `TypedDict` 로 직접 정의하고, 대화 메시지(`messages`)는 `Annotated[list, add_messages]` 로 둡니다.
-- 분류 노드는 Jev(`langchain_typesafe` 의 `TypeSafeClassifier`, 모델 `jev`, 주소 `https://api.timelyrouter.ai`)의 `Choice` 로 유형을 고릅니다. 다음에 갈 노드는 라우팅 함수와 조건 분기가 정합니다.
-- 면접관 고르기, 채점, 결과 리포트는 Solar 의 Pydantic 스키마 구조화 출력으로 받습니다.
+- 고르는 일(분류 노드의 내 말 유형, 면접관 고르기 노드의 면접관)은 Jev(`langchain_typesafe` 의 `TypeSafeClassifier`, 모델 `jev`, 주소 `https://api.timelyrouter.ai`)의 `Choice` 로 합니다. 다음에 갈 노드는 라우팅 함수와 조건 분기가 정합니다.
+- 글을 만드는 채점과 결과 리포트는 Solar 의 Pydantic 스키마 구조화 출력으로 받습니다.
 - 회사, 직무, 면접관, 라운드, 점수는 `messages` 와 따로 State 의 필드로 둡니다.
 - 면접 세션 하나에는 thread_id 하나를 쓰고, 회사와 직무, 면접관을 하나씩 정합니다. 질문, 채점, 결과 리포트는 그 세션의 회사와 직무를 기준으로 합니다.
 - 이 과제에는 도구가 없습니다. 노드마다 모델을 직접 부릅니다.
