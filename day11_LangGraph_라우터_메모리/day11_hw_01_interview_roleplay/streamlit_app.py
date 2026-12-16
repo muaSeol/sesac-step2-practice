@@ -1,4 +1,4 @@
-"""Streamlit 대화 화면 기본 예시: Solar 가 면접관이 되어 대화합니다. 4단계에서 답을 만드는 자리에 3단계 그래프를 연결하고, 사이드바에 새 세션과 세션 목록을 둡니다.
+"""Streamlit 대화 화면 기본 예시: Solar 가 면접관이 되어 대화합니다. 5단계에서 답을 만드는 자리에 4단계 그래프를 연결하고, 사이드바에 새 세션과 세션 목록을 둡니다.
 
 이 폴더에서 실행합니다: uv run python -m streamlit run streamlit_app.py
 """
@@ -38,7 +38,7 @@ def load_llm():
 
 def make_reply(messages):
     """대화 기록을 받아 면접관의 답을 돌려줍니다."""
-    # TODO 4단계: 아래 두 줄 대신 3단계 그래프를 부릅니다. 고른 세션의 thread_id 는 st.session_state 에 둡니다. 지난 대화와 회사, 직무, 면접관, 라운드, 점수는 그 thread_id 로 체크포인터에서 불러오므로 마지막 말만 그래프에 넘깁니다
+    # TODO 5단계: 아래 두 줄 대신 4단계의 체크포인터를 단 그래프를 부릅니다. 고른 세션의 thread_id 는 st.session_state 에 둡니다. 지난 대화와 회사, 직무, 면접관, 라운드, 점수는 그 thread_id 로 체크포인터에서 불러오므로 마지막 말만 그래프에 넘깁니다
     history = [("system", SYSTEM_PROMPT)] + [(m["role"], m["content"]) for m in messages]  # 시스템 지시 뒤에 지난 대화를 잇습니다
     return load_llm().invoke(history).content  # Solar 의 답 글
 
@@ -52,7 +52,7 @@ if not os.getenv("UPSTAGE_API_KEY"):  # 값을 화면에 보이지 않고 있는
     st.warning("저장소 맨 위 .env 에 UPSTAGE_API_KEY 를 적고 앱을 다시 켭니다.")
     st.stop()
 
-# TODO 4단계: 사이드바(st.sidebar)에 회사와 직무 입력, 새 세션을 여는 "새 세션" 버튼, 세션 목록을 둡니다. 세션 목록은 checkpoint.db 의 세션 목록 테이블(thread_id, 회사, 직무, 면접관, 만든 때)에서 읽고, 라운드는 각 세션의 저장된 상태에서 읽어 "회사 · 직무 · 면접관 · 라운드 n/5 · 만든 때" 로 보입니다
+# TODO 5단계: 사이드바(st.sidebar)에 회사와 직무 입력, 새 세션을 여는 "새 세션" 버튼, 세션 목록을 둡니다. 세션 목록은 checkpoint.db 의 세션 목록 테이블(thread_id, 회사, 직무, 면접관, 만든 때)에서 읽고, 라운드는 각 세션의 저장된 상태에서 읽어 "회사 · 직무 · 면접관 · 라운드 n/5 · 만든 때" 로 보입니다
 
 if "messages" not in st.session_state:  # 처음 열 때만 빈 대화 기록을 만듭니다
     st.session_state.messages = []  # 대화 기록. role 은 user 또는 assistant 입니다
@@ -60,7 +60,7 @@ if "messages" not in st.session_state:  # 처음 열 때만 빈 대화 기록을
 with st.chat_message("assistant"):  # 말풍선을 쓰는 쪽. assistant 는 면접관, user 는 나입니다
     st.markdown("연습할 회사와 직무를 말하고, 기술, 인성, 압박 면접관 가운데 하나를 골라 말하면 면접을 시작합니다.")
 
-# TODO 4단계: 목록에서 세션을 고르면 체크포인터에 저장된 그 세션의 메시지로 지난 대화를 다시 그립니다
+# TODO 5단계: 목록에서 세션을 고르면 체크포인터에 저장된 그 세션의 메시지로 지난 대화를 다시 그립니다
 for message in st.session_state.messages:  # 화면이 다시 그려질 때 지난 대화를 다시 보입니다
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
