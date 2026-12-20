@@ -1,5 +1,5 @@
 # 실행: 이 실습 폴더에서 uv run python tests/test_image_server.py  (이미지까지 만들려면 끝에 --generate)
-"""테스트 파일: 모델 없이 image_server.py 를 띄워 도구 목록과 표시를 보고, 쓸 수 없는 파일 이름이 거절되는지 직접 불러 봅니다.
+"""테스트 파일: 모델 없이 image_server.py 를 띄워 도구 목록과 표시를 보고, 쓸 수 없는 파일 이름으로 도구를 불러 거절되는지 확인합니다.
 
 --generate 를 붙이면 Codex 로 이미지를 한 장 실제로 만듭니다. 30초에서 몇 분이 걸리고 내 ChatGPT 계정의 Codex 사용량을 씁니다.
 """
@@ -21,7 +21,7 @@ SAMPLE = {"prompt": "책상 위 노트북 화면에 막대그래프가 떠 있�
 
 
 async def main():
-    """서버를 띄워 도구 표시를 출력하고, 쓸 수 없는 파일 이름과 실제 이미지 생성을 차례로 불러 봅니다."""
+    """서버를 띄워 도구 표시를 출력하고, 쓸 수 없는 파일 이름이 거절되는지 확인합니다. --generate 를 붙이면 이미지도 만듭니다."""
     transport = StdioTransport(command=sys.executable,  # 지금 실행 중인 파이썬(.venv)으로 서버를 띄웁니다
                                args=[str(SERVER)], log_file=LOG_FILE)
     async with Client(transport) as client:  # 서버를 띄우고 연결합니다. 블록을 나오면 서버를 끕니다

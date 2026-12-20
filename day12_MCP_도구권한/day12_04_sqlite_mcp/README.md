@@ -11,7 +11,7 @@
 | `data/chinook.yml` | 표와 열 설명입니다. 서버가 `sqlite_get_catalog` 도구의 결과로 모델에게 보여 줍니다 |
 | `data/chinook_erd.jpg` | 표 11개의 열과 표 사이 관계를 그린 ERD 입니다 |
 | `ask_agent.py` | 서버의 도구를 에이전트에 붙여 입력한 자연어 질문에 답하게 하고, 모델이 쓴 SQL 과 답을 출력합니다 |
-| `tests/test_sqlite_server.py` | 테스트 파일입니다. 모델 없이 서버를 띄워 도구 목록, 표와 열 설명, SQL 조회, 거절되는 DELETE 를 직접 불러 봅니다. `uv run python tests/test_sqlite_server.py` 로 실행합니다 |
+| `tests/test_sqlite_server.py` | 테스트 파일입니다. 모델 없이 서버를 띄워 도구 목록과 표 목록, 열 설명을 보고, SQL 조회와 DELETE 거절을 확인합니다. `uv run python tests/test_sqlite_server.py` 로 실행합니다 |
 | `checkpoint.db`, `mcp_server.log` | 스크립트를 실행하면 생깁니다. 대화를 저장하는 체크포인터 파일과 서버가 표준 오류에 쓴 기록입니다 |
 
 DB 에서 질문에 자주 쓰는 표는 다음과 같습니다.
@@ -51,7 +51,7 @@ cd 내작업/day12_MCP_도구권한/day12_04_sqlite_mcp
 uv run python ask_agent.py
 ```
 
-`질문(끝내려면 빈 줄):` 이 나오면 질문을 직접 입력합니다. 예시 질문은 `ask_agent.py` 위쪽 주석에 있습니다. 질문마다 모델이 `sqlite_get_catalog` 로 표와 열 설명을 본 뒤 `SELECT` 를 실행합니다. 첫째와 셋째 질문은 표 여러 개를 잇는 `JOIN` 이 필요합니다. `[도구 요청]` 줄의 SQL 과 `[답]` 의 숫자를 아래 값과 견주어 봅니다. 처음에 `langchain.mcp` 가 베타라는 경고가 한 번 나옵니다.
+`질문(끝내려면 빈 줄):` 이 나오면 질문을 직접 입력합니다. 예시 질문은 `ask_agent.py` 위쪽 주석에 있습니다. 모델이 `sqlite_get_catalog` 로 표와 열 설명을 확인한 뒤 `SELECT` 로 조회하는지 봅니다. 첫째와 셋째 질문은 표 여러 개를 잇는 `JOIN` 이 필요합니다. `[도구 요청]` 줄의 SQL 과 `[답]` 의 숫자를 아래 값과 견주어 봅니다. 처음에 `langchain.mcp` 가 베타라는 경고가 한 번 나옵니다.
 
 | 질문 | 맞는 답 |
 |---|---|
@@ -78,7 +78,7 @@ uv run python ask_agent.py
 - [ ] `ask_agent.py` 에서 모델이 쓴 SQL 과 답을 위 표의 값과 견주어 봤습니다
 - [ ] 이어 묻는 질문에서 모델이 앞 대화를 기억하는 것을 봤습니다
 - [ ] 내 질문 하나 이상으로 자연어 조회를 해 봤습니다
-- [ ] 지우기 요청에서 모델이 쓴 SQL 과 서버의 거절을 봤습니다
+- [ ] 지우기 요청에서 모델이 SQL 을 썼다면 서버가 거절하는 것을 봤습니다
 
 ## 데이터 출처
 

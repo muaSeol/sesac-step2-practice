@@ -9,7 +9,7 @@ FastMCP 로 만든 MCP 서버가 Codex CLI 를 하위 프로그램으로 불러 
 | `image_server.py` | MCP 서버입니다. 도구 `generate_image` 가 `codex exec` 를 실행해 이미지를 만들고 `outputs/` 에 PNG 로 저장합니다. 한 번에 180초까지만 기다립니다 |
 | `mcp.json` | 서버 이름과 서버를 띄우는 명령을 적은 설정 파일입니다. `streamlit_app.py` 가 읽습니다 |
 | `streamlit_app.py` | Streamlit 대화 화면입니다. 서버의 도구를 에이전트에 붙여 이미지 요청에 답하게 하고, `generate_image` 앞에서 멈춰 승인, 거절 버튼을 보입니다. 만든 이미지를 대화 안에 보입니다 |
-| `tests/test_image_server.py` | 테스트 파일입니다. 모델 없이 서버를 띄워 도구 표시를 보고, 쓸 수 없는 파일 이름이 거절되는지 직접 불러 봅니다. `uv run python tests/test_image_server.py` 로 실행하고, `--generate` 를 붙이면 Codex 사용량을 써서 이미지를 한 장 실제로 만듭니다 |
+| `tests/test_image_server.py` | 테스트 파일입니다. 모델 없이 서버를 띄워 도구 표시를 보고, 쓸 수 없는 파일 이름으로 도구를 불러 거절되는지 확인합니다. `uv run python tests/test_image_server.py` 로 실행하고, `--generate` 를 붙이면 Codex 사용량을 써서 이미지를 한 장 실제로 만듭니다 |
 | `outputs/` | 만든 이미지가 저장되는 폴더입니다. 이미지는 GitHub 에 올리지 않습니다(`.gitignore`) |
 | `checkpoint.db`, `mcp_server.log` | 앱에서 요청하면 생깁니다. 대화와 멈춘 상태를 저장하는 파일과 서버 기록입니다 |
 

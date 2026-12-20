@@ -11,6 +11,7 @@ python 서버에는 격리가 없으므로, 모델이 쓴 코드는 실행 전�
 #   data/chinook.db 에서 고객이 3명 이상인 나라마다 고객 1인당 총 구매액의 중앙값과 표준편차를 구하고, 표준편차가 가장 큰 나라를 알려 줘.
 #   data/hm/transactions.csv 로 월별 매출(price 합계) 추이를 구해 매출이 가장 큰 달을 알려 주고, 판매 채널별 평균 가격도 비교해 줘.
 #   (앞 대화에 이어서) 방금 구한 월별 매출 추이를 선 차트로 그려 outputs/ 에 저장해 줘.
+#   (앞 대화에 이어서) 지금까지의 분석 결과를 차트와 함께 보고서로 정리해 줘.
 
 import asyncio
 import html
@@ -50,11 +51,12 @@ REJECTED_ANSWER = "코드 실행을 거절해 이 질문을 끝냈습니다."  #
 # 모델에 주는 역할과 도구 사용 규칙
 SYSTEM_PROMPT = """역할: 내 데이터 파일을 분석하는 도우미입니다.
 도구 사용: 사용자가 말한 파일이나 DB 의 구조(표, 열)를 먼저 확인하고, SQL 이나 파이썬 코드로 분석합니다.
-차트는 matplotlib 로 그려 outputs/ 폴더에 png 로 저장하고 저장한 경로를 답에 적습니다. 한글이 깨지지 않게 글꼴을 지정합니다(Windows 는 Malgun Gothic, Mac 은 AppleGothic, axes.unicode_minus 는 False)."""
+차트는 matplotlib 로 그려 outputs/ 폴더에 png 로 저장하고 저장한 경로를 답에 적습니다. 한글이 깨지지 않게 글꼴을 지정합니다(Windows 는 Malgun Gothic, Mac 은 AppleGothic, axes.unicode_minus 는 False).
+보고서를 요청하면 분석 요약, 표, 차트를 담은 마크다운 보고서를 outputs/report.md 로 저장하고, 차트는 같은 폴더의 png 파일 이름으로 넣습니다."""
 
 
 def load_env():
-    """이 폴더에서 위로 올라가며 저장소 맨 위(.env 와 pyproject.toml 이 함께 있는 폴더)의 .env 를 읽어 환경 변수로 둡니다."""
+    """이 폴더에서 위로 올라가며 .env 와 pyproject.toml 이 함께 있는 저장소 맨 위 폴더를 찾아 그 .env 를 환경 변수로 둡니다. 없으면 가장 가까운 위쪽 .env 를 읽습니다."""
     folders = [HERE, *HERE.parents]  # 이 폴더부터 맨 위 폴더까지
     tops = [folder for folder in folders if (folder / ".env").is_file() and (folder / "pyproject.toml").is_file()]  # 저장소 맨 위
     nearest = [folder for folder in folders if (folder / ".env").is_file()]  # 맨 위를 못 찾으면 가장 가까운 위쪽 .env

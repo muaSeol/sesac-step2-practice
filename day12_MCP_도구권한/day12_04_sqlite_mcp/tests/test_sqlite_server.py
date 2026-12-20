@@ -1,5 +1,5 @@
 # 실행: 이 실습 폴더에서 uv run python tests/test_sqlite_server.py
-"""테스트 파일: 모델 없이 mcp.json 의 sqlite 서버(mcp-sqlite)를 띄워 도구 목록을 보고, 표 목록과 열 설명, SQL 조회, 거절되는 DELETE 를 직접 불러 봅니다.
+"""테스트 파일: 모델 없이 mcp.json 의 sqlite 서버(mcp-sqlite)를 띄워 도구 목록을 보고, 표 목록과 열 설명, SQL 조회를 직접 불러 보고 DELETE 가 거절되는지 확인합니다.
 """
 
 import asyncio
