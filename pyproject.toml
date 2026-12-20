@@ -38,9 +38,13 @@ dependencies = [
     "langgraph>=1.2",
     "langgraph-checkpoint-sqlite>=3.1",
     # day10: 도구를 붙인 에이전트(create_agent). 강사 저장소와 같은 1.5 대로 묶습니다
-    "langchain>=1.5,<1.6",
+    # day12: [mcp] 로 MCP 서버 연결(langchain.mcp)을 함께 받습니다
+    "langchain[mcp]>=1.5,<1.6",
     # day11: Supabase 에 대화를 저장하는 체크포인터(PostgresSaver)
     "langgraph-checkpoint-postgres>=3.3,<3.4",
+    # day12: MCP 서버 만들기(FastMCP)와 비동기 SQLite 체크포인터(AsyncSqliteSaver)
+    "fastmcp>=4.2",
+    "aiosqlite>=0.22",
 ]
 
 # 리눅스에서는 GPU 용 torch 대신 가벼운 CPU 용을 받습니다(맥과 윈도는 기본 PyPI 가 CPU 용)

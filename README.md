@@ -12,6 +12,7 @@
 | 9일차 | `day09_검색평가_근거검증` | 골든셋 구축(DeepEval Synthesizer), RAGAS 지표 6개를 DeepEval 로 재기, 근거 답변 프롬프트와 확인 불가, 하이브리드 검색, 크로스 인코더 리랭킹, Jev 로 검색 설정 비교 |
 | 10일차 | `day10_도구호출_ReAct` | Tool calling 과 `@tool` 도구, 키 없이 쓰는 위키백과 검색 도구, LangChain `create_agent` 에이전트, 장애 주입과 모델 호출 한도, 대화 기록을 넘겨 이어서 대화하기 |
 | 11일차 | `day11_LangGraph_라우터_메모리` | LangGraph 의 State, Node, Edge, 조건 분기와 Router, 근거를 확인하는 Response 노드, 검색 노드와 갈래 노드 안의 `create_agent`, 유튜브 영상 분석 그래프, 체크포인터(SQLite, Supabase)와 thread_id 로 이어서 대화하기 |
+| 12일차 | `day12_MCP_도구권한` | MCP 서버 연결(filesystem MCP 서버, 지원 현황 MCP 서버)과 MCP 도구를 넘긴 노드 안 `create_agent`, 쓰기 도구의 사람 승인과 거절(`HumanInTheLoopMiddleware`, `Command`), 도구 권한 정책표, FastMCP 로 MCP 서버 만들기, SQLite MCP 서버로 자연어 데이터 조회, 코드 실행 MCP 서버로 데이터 분석(사람 승인 뒤 실행) |
 
 ## 꼭 지킬 것
 
