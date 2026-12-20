@@ -11,7 +11,7 @@
 
 ## 이 과제의 규칙
 - 도구 이름은 묶은 뒤의 이름(서버 이름_도구 이름)으로 씁니다.
-- 테스트 파일은 `tests/` 폴더에 `test_` 로 시작하는 이름으로 만듭니다.
+- 테스트 파일은 `tests/` 폴더에 `test_` 로 시작하는 이름으로 만들고 `uv run python tests/파일이름.py` 로 실행합니다.
 - `streamlit_app.py` 는 TODO 자리만 고치고, 키 읽기와 주석은 그대로 둡니다.
 - 실행은 `uv run python 파일이름.py`, 화면은 `uv run python -m streamlit run streamlit_app.py` 이고, 결과와 그림은 `outputs/` 에 저장합니다.
 
