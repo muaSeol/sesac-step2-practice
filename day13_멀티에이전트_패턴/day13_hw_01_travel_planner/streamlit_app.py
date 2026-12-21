@@ -40,7 +40,7 @@ def load_llm():
 
 def make_reply(messages):
     """대화 기록을 받아 도우미의 답을 돌려줍니다."""
-    # TODO 5단계: 아래 두 줄 대신 3단계 수퍼바이저를 thread_id 로 부르고, 스페셜리스트를 부른 차례도 함께 돌려줍니다
+    # TODO 5단계: 아래 두 줄 대신 3단계 수퍼바이저를 thread_id 로 부르고, 스페셜리스트를 부른 순서도 함께 돌려줍니다
     history = [("system", SYSTEM_PROMPT)] + [(m["role"], m["content"]) for m in messages]  # 시스템 지시 뒤에 지난 대화를 잇습니다
     return load_llm().invoke(history).content  # Solar 의 답 글
 
@@ -48,6 +48,7 @@ def make_reply(messages):
 st.set_page_config(page_title="여행 계획 도우미",          # 브라우저 탭에 보이는 제목
                    page_icon=":material/travel_explore:")  # 브라우저 탭에 보이는 아이콘
 st.title("여행 계획 도우미")  # 화면 맨 위 제목
+# TODO 5단계: 수퍼바이저를 연결한 뒤 아래 안내 문구를 고칩니다
 st.caption("지금은 Solar 가 스페셜리스트와 도구 없이 답합니다. 오늘 날짜, 날씨 예보, 환율, 여행지 정보를 모릅니다.")
 
 if not os.getenv("UPSTAGE_API_KEY"):  # 값을 화면에 보이지 않고 있는지만 확인합니다
@@ -66,7 +67,7 @@ for message in st.session_state.messages:  # 화면이 다시 그려질 때 지�
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-# TODO 5단계: 답 아래에 스페셜리스트를 부른 차례를 접어 두는 칸(st.expander)을 보입니다
+# TODO 5단계: 답 아래에 스페셜리스트를 부른 순서를 접어 두는 칸(st.expander)을 보입니다
 question = st.chat_input("예: 이번 주 금요일부터 2박 3일 도쿄 여행 일정 짜 줘")  # 입력 칸에 흐리게 보이는 안내 글
 if question:
     st.session_state.messages.append({"role": "user", "content": question})  # 내 말을 대화 기록에 더합니다

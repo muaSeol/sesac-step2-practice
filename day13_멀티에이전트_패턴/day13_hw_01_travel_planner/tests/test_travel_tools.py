@@ -1,15 +1,18 @@
-"""제공 파일(1단계 확인): 모델 없이 travel_tools.py 의 도구를 한 번씩 직접 불러 돌려준 글을 출력하고 outputs/step1_tools.json 에 저장합니다.
+"""제공 테스트 파일: 모델 없이 travel_tools.py 의 도구를 한 번씩 직접 불러 돌려준 글을 출력하고 outputs/travel_tools.json 에 저장합니다.
 
-이 폴더에서 실행합니다: uv run python step1_tools_check.py
+이 폴더에서 실행합니다: uv run python tests/test_travel_tools.py
 """
 
 import json
+import sys
 from datetime import date, timedelta
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parents[1]  # 이 과제 폴더
+sys.path.insert(0, str(HERE))  # 과제 폴더의 travel_tools.py 를 가져올 수 있게 합니다
+
 from travel_tools import calculate, convert_currency, get_forecast, travel_guide
 
-HERE = Path(__file__).resolve().parent
 TODAY = date.today()
 FRIDAY = TODAY + timedelta(days=(4 - TODAY.weekday()) % 7)  # 이번 주 금요일(오늘이 금요일이면 오늘)
 FAR = TODAY + timedelta(days=30)  # 예보 범위(오늘부터 15일 뒤) 밖의 날
@@ -38,5 +41,5 @@ for tool in (get_forecast, convert_currency, calculate, travel_guide):
     print(f"- {tool.name}: {tool.description[:80]}")
 
 (HERE / "outputs").mkdir(exist_ok=True)
-(HERE / "outputs" / "step1_tools.json").write_text(json.dumps({"today": str(TODAY), "checks": records}, ensure_ascii=False, indent=2), encoding="utf-8")
-print("\n저장: outputs/step1_tools.json")
+(HERE / "outputs" / "travel_tools.json").write_text(json.dumps({"today": str(TODAY), "checks": records}, ensure_ascii=False, indent=2), encoding="utf-8")
+print("\n저장: outputs/travel_tools.json")
