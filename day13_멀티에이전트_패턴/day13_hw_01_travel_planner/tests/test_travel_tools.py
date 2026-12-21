@@ -9,6 +9,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]  # 이 과제 폴더
+sys.stdout.reconfigure(encoding="utf-8")  # Windows 에서도 모든 글자를 출력할 수 있게 합니다
 sys.path.insert(0, str(HERE))  # 과제 폴더의 travel_tools.py 를 가져올 수 있게 합니다
 
 from travel_tools import calculate, convert_currency, get_forecast, travel_guide
