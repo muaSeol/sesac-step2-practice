@@ -6,7 +6,7 @@
 
 ## 구현 프레임워크
 - 도구는 제공 파일 `travel_tools.py` 의 `@tool` 함수 넷(날씨는 Open-Meteo, 환율은 Frankfurter v2 의 유럽중앙은행 기준 환율, 여행지는 영어 Wikivoyage)을 가져다 씁니다. 금액 계산은 모델이 아니라 `calculate` 도구가 합니다.
-- 스페셜리스트와 수퍼바이저는 LangChain 의 `create_agent` 로 만듭니다. 수퍼바이저는 스페셜리스트를 감싼 도구(`@tool` 함수 안에서 스페셜리스트를 끝까지 실행하고 마지막 답만 돌려줌)로 부릅니다. LangGraph 의 `StateGraph` 나 `Command` 로 수퍼바이저 그래프를 짜지 않습니다.
+- 스페셜리스트와 수퍼바이저는 LangChain 의 `create_agent` 로 만듭니다. 수퍼바이저는 스페셜리스트를 에이전트 도구(`@tool` 함수 안에서 스페셜리스트를 끝까지 실행하고 마지막 답만 돌려줌)로 부릅니다. LangGraph 의 `StateGraph` 나 `Command` 로 수퍼바이저 그래프를 짜지 않습니다.
 - 모델은 `ChatUpstage` 의 `solar-mini-4-5`(`temperature=0`)를 쓰고, 실행마다 `recursion_limit` 을 정해 넘깁니다. 대화 화면은 `streamlit_app.py`, 대화 저장은 `SqliteSaver` 체크포인터입니다.
 - 최신 문서는 Context7 MCP 로 보고, 버전은 저장소 맨 위 `uv.lock` 에 맞춥니다. 새 패키지는 먼저 학생에게 묻습니다.
 
