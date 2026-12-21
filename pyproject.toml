@@ -45,6 +45,8 @@ dependencies = [
     # day12: MCP 서버 만들기(FastMCP)와 비동기 SQLite 체크포인터(AsyncSqliteSaver)
     "fastmcp>=4.2",
     "aiosqlite>=0.22",
+    # day13: 콘텐츠 데이터 전처리와 집계(노트북 03 의 utils), 형태소 분석은 day09 의 kiwipiepy
+    "pandas>=2.2",
 ]
 
 # 리눅스에서는 GPU 용 torch 대신 가벼운 CPU 용을 받습니다(맥과 윈도는 기본 PyPI 가 CPU 용)
