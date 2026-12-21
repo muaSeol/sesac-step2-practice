@@ -2,28 +2,27 @@
 
 13일차 응용 노트북 03 의 분석 도구 9개입니다. 노트북과 utils/content_agents.py 는 from utils.content_tools import NUMERIC_TOOLS 꼴로 가져옵니다.
 
-- 모듈을 가져올 때 data/contents.csv 를 한 번 읽어 전처리합니다(utils/content_prep.py). 도구는 모두 그 깨끗한 표 DF 를 씁니다.
-- 모두 정해 둔 분석 함수입니다. 모델이 코드를 짜서 실행하지 않으므로 같은 인자면 결과가 늘 같습니다.
+- 모듈을 가져올 때 data/contents.csv 를 한 번 읽어 전처리와 텍스트 전처리를 합니다(utils/content_prep.py 의 prepare, prepare_text).
+  도구는 모두 그 깨끗한 표 DF 를 씁니다.
+- 모두 정해 둔 분석 함수입니다. 모델이 코드를 짜서 실행하지 않으므로 같은 인자를 넣으면 결과가 늘 같습니다.
 - 수치 도구 4개(describe_numbers, top_videos, group_summary, monthly_trend), 텍스트 도구 3개(top_keywords, keyword_trend, titles_with),
   복합 도구 2개(keyword_performance, keyword_ranking)입니다.
-- 낱말 세기는 9일차에 쓴 Kiwi(kiwipiepy)로 제목에서 명사를 뽑아 코드로 셉니다. Kiwi 는 LLM 을 부르지 않아 결과가 매번 같습니다.
-- 낱말이 든 영상을 찾을 때는 해당 글자가 들어 있는지 봅니다(예: "면접"을 찾으면 "면접관"이 든 영상도 찾습니다).
+- 텍스트 도구와 복합 도구는 낱말을 새로 뽑지 않고, 텍스트 전처리가 만든 낱말 열(words, 제목 명사와 태그 낱말을 합친 것)로 셉니다.
+- "낱말이 든 영상"은 has_word 한 곳에서 정합니다. 찾는 낱말도 제목과 같은 텍스트 전처리로 명사로 바꾼 뒤,
+  그 명사가 모두 words 열에 든 영상을 찾습니다(예: "에이전트"를 찾으면 "에이전트에 메모리 붙이기"도 찾습니다.
+  Kiwi 가 "에이전트"와 조사 "에"를 나누기 때문입니다). 많이 나온 낱말의 영상 수도 같은 words 열로 세므로 도구마다 수가 같습니다.
 """
 
 import re
 from collections import Counter
 from typing import Literal
 
-from kiwipiepy import Kiwi
 from langchain_core.tools import tool
 
-from utils.content_prep import load_contents, prepare
+from utils.content_prep import extract_nouns, load_contents, prepare, prepare_text
 
-DF = prepare(load_contents())  # 전처리한 표(영상 588개)
+DF = prepare_text(prepare(load_contents()))  # 전처리와 텍스트 전처리를 마친 표(영상 588개)
 PERIOD = f"{DF['month'].min()} ~ {DF['month'].max()}"  # 데이터 기간
-KIWI = Kiwi()
-KIWI.add_user_word("현직자", "NNG")  # 현직 + 자로 나뉘지 않게 한 낱말로 둡니다
-KIWI.add_user_word("브이로그", "NNG")  # 브이 + 로그로 나뉘지 않게 한 낱말로 둡니다
 Metric = Literal["views", "likes", "comments", "like_rate"]
 METRIC_NAMES = {"views": "조회수", "likes": "좋아요", "comments": "댓글", "like_rate": "좋아요율", "duration_sec": "길이(초)"}
 
@@ -33,14 +32,10 @@ def show_value(column, value):
     return f"{value * 100:.2f}%" if column == "like_rate" else f"{value:,.0f}"
 
 
-def nouns(text):
-    """글에서 두 글자 이상의 명사를 Kiwi 로 뽑아 겹치지 않게 돌려줍니다."""
-    return {token.form for token in KIWI.tokenize(text) if token.tag in ("NNG", "NNP") and len(token.form) >= 2}
-
-
 def has_word(keyword):
-    """제목이나 태그에 낱말이 든 영상을 True 로 표시한 열을 돌려줍니다."""
-    return DF["title"].str.contains(keyword, regex=False) | DF["tags"].str.contains(keyword, regex=False)
+    """낱말이 든 영상(찾는 낱말의 명사가 모두 words 열에 든 영상)을 True 로 표시한 열을 돌려줍니다."""
+    wanted = set(extract_nouns(keyword)) or {keyword.strip()}  # 명사가 안 나오면(예: 영어 낱말) 글자 그대로 찾습니다
+    return DF["words"].map(lambda words: wanted <= set(words))  # 찾는 명사가 모두 들어 있으면 True
 
 
 @tool
@@ -85,38 +80,38 @@ def monthly_trend(metric: Metric = "views") -> str:
 
 
 @tool
-def top_keywords(field: Literal["title", "tags"] = "title", n: int = 10, month: str = "") -> str:
-    """제목이나 태그에 많이 나온 낱말 n개와 그 낱말이 나온 영상 수를 셉니다. month 에 "2026-11" 꼴로 달을 주면 그 달 영상만 셉니다."""
+def top_keywords(n: int = 10, month: str = "") -> str:
+    """제목이나 태그에 많이 나온 낱말 n개와 그 낱말이 든 영상 수를 셉니다. month 에 "2026-11" 꼴로 달을 주면 그 달 영상만 셉니다."""
     numbers = [number for number in re.findall(r"\d+", month) if number != "2026"]  # "11월", "2026-11" 에서 달 숫자만 남깁니다
     month = f"2026-{int(numbers[0]):02d}" if numbers else ""
     rows = DF[DF["month"] == month] if month else DF
-    words = rows[field].map(nouns) if field == "title" else rows["tags"].map(lambda tags: set(tags.split("|")))
-    counter = Counter(word for found in words for word in found)
+    counter = Counter(word for found in rows["words"] for word in found)
     lines = [f"{rank}. {word}: 영상 {count}개" for rank, (word, count) in enumerate(counter.most_common(n), start=1)]
-    return f"{month or PERIOD} {'제목' if field == 'title' else '태그'}에 많이 나온 낱말(영상 {len(rows)}개 중)\n" + "\n".join(lines)
+    return f"{month or PERIOD} 제목이나 태그에 많이 나온 낱말(영상 {len(rows)}개 중)\n" + "\n".join(lines)
 
 
 @tool
 def keyword_trend(keyword: str) -> str:
-    """달마다 제목에 낱말이 든 영상 수와 그 달 영상 가운데 비율을 계산해, 낱말이 늘었는지 줄었는지 봅니다."""
-    lines = [f"- {month}: 영상 {len(rows)}개 중 {rows['title'].str.contains(keyword, regex=False).sum()}개"
-             f"({100 * rows['title'].str.contains(keyword, regex=False).mean():.1f}%)" for month, rows in DF.groupby("month")]
-    return f"제목에 '{keyword}' 낱말이 든 영상의 달별 비율\n" + "\n".join(lines)
+    """달마다 제목이나 태그에 낱말이 든 영상 수와 그 달 영상 가운데 비율을 계산해, 낱말이 늘었는지 줄었는지 봅니다."""
+    found = has_word(keyword)
+    lines = [f"- {month}: 영상 {len(rows)}개 중 {found[rows.index].sum()}개({100 * found[rows.index].mean():.1f}%)"
+             for month, rows in DF.groupby("month")]
+    return f"제목이나 태그에 '{keyword}' 낱말이 든 영상의 달별 비율\n" + "\n".join(lines)
 
 
 @tool
 def titles_with(keyword: str, n: int = 5) -> str:
-    """제목에 낱말이 든 영상 수를 세고, 최근에 올린 차례로 제목 n개를 보여 줍니다."""
-    rows = DF[DF["title"].str.contains(keyword, regex=False)].sort_values("published_at", ascending=False)
+    """제목이나 태그에 낱말이 든 영상 수를 세고, 최근에 올린 차례로 제목 n개를 보여 줍니다."""
+    rows = DF[has_word(keyword)].sort_values("published_at", ascending=False)
     lines = [f"- {row.title} ({row.published_at:%Y-%m-%d})" for row in rows.head(n).itertuples()]
-    return f"제목에 '{keyword}' 낱말이 든 영상: {len(rows)}개({PERIOD}, 영상 {len(DF)}개 중)\n" + "\n".join(lines)
+    return f"제목이나 태그에 '{keyword}' 낱말이 든 영상: {len(rows)}개({PERIOD}, 영상 {len(DF)}개 중)\n" + "\n".join(lines)
 
 
 @tool
 def keyword_performance(keyword: str, metric: Metric = "views", shorts_only: bool = False) -> str:
     """제목이나 태그에 낱말이 든 영상과 안 든 영상의 지표 중앙값과 영상 수를 견줍니다. shorts_only=True 면 숏폼(60초 이하)만 견줍니다."""
-    scope = DF["is_shorts"] if shorts_only else DF["views"] > 0
-    found, other = DF[scope & has_word(keyword)][metric].dropna(), DF[scope & ~has_word(keyword)][metric].dropna()
+    scope, word = (DF["is_shorts"] if shorts_only else DF["views"] > 0), has_word(keyword)
+    found, other = DF[scope & word][metric].dropna(), DF[scope & ~word][metric].dropna()
     return (f"'{keyword}'의 {METRIC_NAMES[metric]} 비교({'숏폼(60초 이하)만' if shorts_only else '전체 영상'}, {PERIOD})\n"
             f"- 낱말이 든 영상 {len(found)}개: 중앙값 {show_value(metric, found.median())}\n"
             f"- 낱말이 안 든 영상 {len(other)}개: 중앙값 {show_value(metric, other.median())}\n"
@@ -125,8 +120,8 @@ def keyword_performance(keyword: str, metric: Metric = "views", shorts_only: boo
 
 @tool
 def keyword_ranking(metric: Metric = "views", n: int = 5) -> str:
-    """제목에 자주 나오는 낱말(영상 15개 이상)마다 그 낱말이 든 영상의 지표 중앙값을 계산해 높은 차례로 n개를 적습니다."""
-    counter = Counter(word for found in DF["title"].map(nouns) for word in found)
+    """제목이나 태그에 자주 나오는 낱말(영상 15개 이상)마다 그 낱말이 든 영상의 지표 중앙값을 계산해 높은 차례로 n개를 적습니다."""
+    counter = Counter(word for found in DF["words"] for word in found)
     overall = DF[metric].median()
     scores = {word: DF[has_word(word)][metric].median() for word, count in counter.items() if count >= 15}
     ranked = sorted(scores.items(), key=lambda item: item[1], reverse=True)[:n]

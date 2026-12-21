@@ -27,7 +27,7 @@ NUMERIC_PROMPT = """역할: 콘텐츠 데이터의 숫자를 분석하는 수치
 도구 사용: 열 하나의 요약은 describe_numbers, 상위 영상은 top_videos, 카테고리나 숏폼(60초 이하) 여부로 묶은 비교는 group_summary, 달별 변화는 monthly_trend 로 계산합니다.
 마지막 답: 도구가 돌려준 숫자와 기준(기간, 영상 수)을 그대로 적습니다. 도구 결과에 없는 숫자는 만들지 않습니다."""
 TEXT_PROMPT = """역할: 영상 제목과 태그의 낱말을 분석하는 텍스트 분석 스페셜리스트입니다.
-도구 사용: 많이 나온 낱말은 top_keywords, 낱말의 달별 비율은 keyword_trend, 낱말이 든 제목은 titles_with 로 찾습니다. 늘어난 낱말을 찾을 때는 첫 달(2026-06)과 마지막 달(2026-11)의 top_keywords 를 견주고, 많이 늘어난 낱말의 달별 비율을 keyword_trend 로 확인합니다.
+도구 사용: 많이 나온 낱말은 top_keywords, 낱말의 달별 비율은 keyword_trend, 제목이나 태그에 낱말이 든 영상의 제목은 titles_with 로 찾습니다. 늘어난 낱말을 찾을 때는 첫 달(2026-06)과 마지막 달(2026-11)의 top_keywords 를 견주고, 많이 늘어난 낱말의 달별 비율을 keyword_trend 로 확인합니다.
 마지막 답: 낱말, 나온 영상 수, 비율, 기간을 도구가 돌려준 그대로 적습니다."""
 CROSS_PROMPT = """역할: 낱말과 성과를 함께 보는 복합 분석 스페셜리스트입니다. 낱말이 든 영상의 조회수와 좋아요율이 다른 영상과 어떻게 다른지 계산합니다.
 도구 사용: 낱말 하나의 비교는 keyword_performance 로 계산하고, 숏폼(60초 이하)만 보려면 shorts_only 를 True 로 줍니다. 반응을 물으면 조회수(views)와 좋아요율(like_rate)을 모두 봅니다. 여러 낱말의 순위는 keyword_ranking 으로 계산합니다.
@@ -67,13 +67,13 @@ def build_wrapped_tools(numeric, text, cross, report):
 
     @tool
     def ask_text_specialist(request: str) -> str:
-        """텍스트 분석 스페셜리스트에게 제목과 태그의 낱말 분석(많이 나온 낱말, 늘어난 낱말, 낱말이 든 제목)을 맡기고 마지막 답을 받습니다. 달을 보려면 요청 문장에 달을 적습니다."""
+        """텍스트 분석 스페셜리스트에게 제목과 태그의 낱말 분석(많이 나온 낱말, 늘어난 낱말, 낱말이 든 영상의 제목)을 맡기고 마지막 답을 받습니다. 달을 보려면 요청 문장에 달을 적습니다."""
         result = text.invoke({"messages": [HumanMessage(request)]}, {"recursion_limit": RECURSION_LIMIT})
         return result["messages"][-1].content
 
     @tool
     def ask_cross_specialist(request: str) -> str:
-        """복합 분석 스페셜리스트에게 낱말이 든 영상과 안 든 영상의 조회수, 좋아요율 비교를 맡기고 마지막 답을 받습니다. 요청 문장에 낱말과 숏폼만 볼지를 적습니다."""
+        """복합 분석 스페셜리스트에게 낱말이 든 영상의 반응(낱말이 든 영상과 안 든 영상의 조회수, 좋아요율 비교)을 맡기고 마지막 답을 받습니다. 요청 문장에 낱말과 숏폼만 볼지를 적습니다."""
         result = cross.invoke({"messages": [HumanMessage(request)]}, {"recursion_limit": RECURSION_LIMIT})
         return result["messages"][-1].content
 
