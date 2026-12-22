@@ -13,7 +13,7 @@ from dotenv import dotenv_values
 
 
 def _has_update_script(folder):
-    """폴더에 업데이트.py 가 있는지 봅니다(맥과 윈도우의 한글 파일 이름 꼴 차이를 맞춰 비교)."""
+    """폴더에 업데이트.py 가 있는지 봅니다(맥과 윈도우의 한글 파일 이름의 유니코드 정규화 차이를 맞춰 비교)."""
     try:
         return any(unicodedata.normalize("NFC", name) == "업데이트.py" for name in os.listdir(folder))
     except OSError:

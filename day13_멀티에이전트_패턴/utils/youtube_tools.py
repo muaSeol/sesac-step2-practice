@@ -34,7 +34,7 @@ def request_items(path, params):
 
 
 def to_seconds(duration):
-    """"PT6M46S" 꼴의 길이를 초로 바꿉니다."""
+    """"PT6M46S" 형식의 길이를 초로 바꿉니다."""
     parts = re.findall(r"(\d+)([HMS])", duration)  # "PT6M46S" 에서 [("6", "M"), ("46", "S")]
     return sum(int(number) * {"H": 3600, "M": 60, "S": 1}[unit] for number, unit in parts)
 

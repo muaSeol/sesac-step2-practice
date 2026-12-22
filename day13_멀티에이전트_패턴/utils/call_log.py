@@ -1,6 +1,6 @@
 """노트북이 가져와 씁니다. 이 파일은 고치지 않습니다.
 
-13일차 실행 기록 출력 함수 show_calls 입니다. 노트북은 from utils.call_log import show_calls 꼴로 가져옵니다.
+13일차 실행 기록 출력 함수 show_calls 입니다. 노트북은 from utils.call_log import show_calls 로 가져옵니다.
 """
 
 

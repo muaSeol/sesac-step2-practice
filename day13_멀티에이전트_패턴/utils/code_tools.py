@@ -3,7 +3,7 @@
 - open_python(): 코드 실행 MCP 서버(12일차 실습 05 와 같은 mcp-python-interpreter)를 띄워 연결합니다. 코드는 outputs/ 폴더에서 실행됩니다.
 - python_tool(session): 에이전트에 붙일 도구 run_python 을 만듭니다. 실행 전에 check_code 로 코드를 검사하고, 통과한 코드만 MCP 서버의 run_python_code 로 보냅니다.
 - stop_repeat: 이미 실행한 코드를 모델이 또 요청하면 실행하지 않고 바로 답하게 하는 미들웨어입니다. solar-mini-4-5 는 결과를 받고도 같은 코드를 되풀이해 요청하는 일이 있고, 되풀이한 기록이 대화에 남으면 solar-pro-4 도 따라 하므로 기록에 남기지 않습니다.
-- check_table(file, source, ...): 전처리 노드가 저장한 파일을 원본과 비교해 문제(지나치게 줄어든 행, 남은 중복, 늘어난 빈칸, 섞인 꼴)를 찾습니다.
+- check_table(file, source, ...): 전처리 노드가 저장한 파일을 원본과 비교해 문제(지나치게 줄어든 행, 남은 중복, 늘어난 빈칸, 섞인 형식)를 찾습니다.
 - run_agent(agent, question, check): 에이전트를 실행하고, check 가 문제를 찾으면 알려 주고 다시 시킵니다.
 - code_runs(messages, node): 에이전트가 실행한 코드와 출력을 목록으로 꺼냅니다.
 
@@ -90,7 +90,7 @@ def to_number(text):
 
 
 def swapped_dates(before, after):
-    """날짜를 고치면서 월과 일이 뒤바뀐 행이 있는지 봅니다. before 는 원본 열, after 는 연-월-일 꼴로 고친 열입니다."""
+    """날짜를 고치면서 월과 일이 뒤바뀐 행이 있는지 봅니다. before 는 원본 열, after 는 연-월-일 형식으로 고친 열입니다."""
     pattern = r"^(\d{1,4})[-./](\d{1,2})[-./](\d{1,4})"
     old, new = (column.astype(str).str.extract(pattern).astype(float) for column in (before, after))
     for year_first in (True, False):  # 연도가 앞에 있는 행과 뒤에 있는 행을 따로 봅니다
@@ -133,7 +133,7 @@ def check_table(file, source, number_columns=(), text_columns=()):
             if abs(pd.to_numeric(values).sum() - expected) > 1:
                 problems.append(f"{name}: '1.2만' 같은 값은 12000 이 되어야 합니다(천 1,000, 만 10,000, 억 100,000,000 을 곱함).")
         if len(set(values.str.extract(r"^\d{4}([-./])\d{1,2}[-./]\d{1,2}")[0].dropna())) > 1:  # 날짜 구분 기호가 섞인 경우
-            problems.append(f"{name}: 날짜 꼴이 섞여 있습니다. 새 열을 만들지 말고 {name} 열의 구분 기호(-, ., /)를 글자 바꾸기로 하나로 고칩니다.")
+            problems.append(f"{name}: 날짜 형식이 섞여 있습니다. 새 열을 만들지 말고 {name} 열의 구분 기호(-, ., /)를 글자 바꾸기로 하나로 고칩니다.")
     if file == "clean.csv" and len(table) == unique:  # 숫자 열과 글 열은 뒤의 전처리 노드가 맡습니다
         changed = [name for name in [*number_columns, *text_columns] if name in raw.columns and name in table.columns and not table[name].equals(once[name])]
         if changed:

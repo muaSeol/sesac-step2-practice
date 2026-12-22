@@ -1,6 +1,6 @@
 """노트북이 가져와 씁니다. 이 파일은 고치지 않습니다.
 
-13일차 노트북 02 의 분석 도구 4개입니다. 노트북은 from utils.video_tools import NUMERIC_TOOLS, TEXT_TOOLS 꼴로 가져옵니다.
+13일차 노트북 02 의 분석 도구 4개입니다. 노트북은 from utils.video_tools import NUMERIC_TOOLS, TEXT_TOOLS 로 가져옵니다.
 
 - 네 도구는 utils/youtube_tools.py 가 가장 최근에 모은 영상(COLLECTED)을 읽어 계산합니다. 모델이 코드를 짜서 실행하지 않습니다.
 - 유튜브 API 정책이 여러 채널의 숫자를 합치거나 새 지표를 만드는 것을 막으므로, 조회수와 좋아요 수를 받은 그대로 보여 주고 합계, 평균, 좋아요율은 계산하지 않습니다.
